@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
   <title>{% block title %} Flask Authentication {% endblock %}</title>
 </head>
 <body>
-  <header> Flask Authentication</header>
+  <header> 
+    <h1>Flask Authentication</h1>
+  </header>
   {% block content %}
   {% endblock %}
   

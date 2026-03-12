@@ -29,16 +29,16 @@ class User(db.Model):
 # Create Routes
 @app.route('/')
 def home():
-  #  if "username" in session:
-  #      return redirect(url_for('dashboard'))
+   if "username" in session:
+       return redirect(url_for('dashboard'))
    return render_template('index.html')
 
 # Login
 @app.route('/Login', methods=["POST"])
 def login():
     # collect into from the form
-    username = request.form['username']
-    password = request.form['password']
+    username = request.form.get('username')
+    password = request.form.get('password')
 
     # Check if its in the db / login
     user = User.query.filter_by(username=username).first()
@@ -53,8 +53,8 @@ def login():
 # Register
 @app.route("/register", methods=["POST"])
 def register():
-    username = request.form['username']
-    password = request.form['password']
+    username = request.form.get('username')
+    password = request.form.get('password')
     user = User.query.filter_by(username = username).first()
     if user:
         return render_template("index.html", error="User already here!")
